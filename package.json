@@ -3,7 +3,6 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "packageManager": "pnpm@12.16.1",
   "scripts": {
     "dev": "pnpm run prepare && astro dev --host 0.0.0.0 --port ${PORT_IMPECCABLE_SITE:-31266}",
     "build": "export NODE_OPTIONS=\"${NODE_OPTIONS:-} --max-old-space-size=8192\"; export NODE_ENV=\"${NODE_ENV:-production}\"; pnpm run prepare && astro build && node scripts/generate-default-locale-aliases.mjs && node scripts/check-starlight-build.mjs",
@@ -11,7 +10,7 @@
     "astro": "astro",
     "prepare": "pnpm run i18n:generate && pnpm run catalog:generate",
     "typecheck": "export NODE_OPTIONS=\"${NODE_OPTIONS:-} --max-old-space-size=8192\"; pnpm run prepare && astro check",
-    "test": "pnpm run prepare && vitest run",
+    "test": "pnpm run prepare && vp test run",
     "validate": "pnpm run i18n:check && pnpm run catalog:check && pnpm run typecheck && pnpm run test && pnpm run build",
     "i18n:audit": "hagi18n audit --config hagi18n.yaml",
     "i18n:report": "hagi18n report --config hagi18n.yaml",
@@ -43,10 +42,11 @@
     "@types/js-yaml": "^4.0.9",
     "js-yaml": "^4.1.0",
     "typescript": "~6.0.3",
-    "vitest": "^5.0.5"
+    "vite-plus": "catalog:"
   },
   "engines": {
     "node": ">=24.0.0",
     "pnpm": ">=12.16.1"
-  }
+  },
+  "packageManager": "pnpm@12.16.1"
 }

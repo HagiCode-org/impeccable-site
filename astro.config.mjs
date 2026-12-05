@@ -1,41 +1,39 @@
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath } from "node:url"
 
-import sitemap from '@astrojs/sitemap';
-import { hagilight as hagilightDiscovery } from '@hagicode/hagilight/integration';
-import { defineConfig } from 'astro/config';
-import starlight from '@astrojs/starlight';
-import hagilight from '@hagicode/hagilight-starlight';
+import sitemap from "@astrojs/sitemap"
+import { hagilight as hagilightDiscovery } from "@hagicode/hagilight/integration"
+import { defineConfig } from "astro/config"
+import starlight from "@astrojs/starlight"
+import hagilight from "@hagicode/hagilight-starlight"
 
-import { getStarlightLocales, getStarlightSidebar } from './src/lib/starlight/config.ts';
+import { getStarlightLocales, getStarlightSidebar } from "./src/lib/starlight/config.ts"
 
 export default defineConfig({
-  site: 'https://impeccable.hagicode.com',
-  output: 'static',
-  trailingSlash: 'always',
+  site: "https://impeccable.hagicode.com",
+  output: "static",
+  trailingSlash: "always",
   integrations: [
     starlight({
       // hagilight-starlight 0.25.0 no longer injects a default logo; keep the HagiCode icon explicitly.
       logo: { src: "@hagicode/hagilight-core/logo.png", alt: "HagiCode" },
-      title: 'Impeccable Commands',
-      description: 'Localized command documentation for the impeccable workflow.',
-      defaultLocale: 'root',
+      title: "Impeccable Commands",
+      description: "Localized command documentation for the impeccable workflow.",
+      defaultLocale: "root",
       locales: getStarlightLocales(),
       sidebar: getStarlightSidebar(),
-      customCss: ['./src/styles/starlight.css'],
-      social: [
-        { icon: 'github', label: 'Upstream source', href: 'https://github.com/pbakaus/impeccable' },
-      ],
+      customCss: ["./src/styles/starlight.css"],
+      social: [{ icon: "github", label: "Upstream source", href: "https://github.com/pbakaus/impeccable" }],
       components: {
-        MarkdownContent: './src/components/docs/CommandMarkdownContent.astro',
+        MarkdownContent: "./src/components/docs/CommandMarkdownContent.astro",
       },
       plugins: [
         hagilight({
           links: {
-            siteId: 'impeccable-site',
-            siteUrl: 'https://impeccable.hagicode.com/',
+            siteId: "impeccable-site",
+            siteUrl: "https://impeccable.hagicode.com/",
           },
           seo: {
-            title: 'Impeccable Commands',
+            title: "Impeccable Commands",
           },
           contentComponents: {
             markdownContent: false,
@@ -49,8 +47,8 @@ export default defineConfig({
   vite: {
     resolve: {
       alias: {
-        '@': fileURLToPath(new URL('./src', import.meta.url)),
+        "@": fileURLToPath(new URL("./src", import.meta.url)),
       },
     },
   },
-});
+})
