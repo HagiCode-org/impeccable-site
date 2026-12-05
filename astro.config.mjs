@@ -14,6 +14,8 @@ export default defineConfig({
   trailingSlash: 'always',
   integrations: [
     starlight({
+      // hagilight-starlight 0.25.0 no longer injects a default logo; keep the HagiCode icon explicitly.
+      logo: { src: "@hagicode/hagilight-core/logo.png", alt: "HagiCode" },
       title: 'Impeccable Commands',
       description: 'Localized command documentation for the impeccable workflow.',
       defaultLocale: 'root',
