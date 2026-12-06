@@ -34,6 +34,8 @@ Requires Node.js 24+. `pnpm run dev` and `pnpm run preview` listen on `PORT_IMPE
 - `src/content/commands/<locale>/`: localized command body content for the ten supported locales; every upstream command slug must exist in each locale
 - `src/i18n/locales/`: shared UI locale source of truth
 - `vendor/impeccable/`: upstream git submodule
+- `DESIGN.md` (design tokens in its front matter) and `PRODUCT.md`: design system and product brief for the site
+- `.gitea/workflows/sync-main.yml`: NAS job that keeps GitHub's `main` following the NAS `main` (fast-forward only)
 - `scripts/`: command catalog generation, i18n resource generation, post-build checks (`check-starlight-build.mjs`), and `warm-deployment-domains.mjs` (domain warm-up helper, covered by `tests/warm-deployment-domains.test.ts`, not wired into `pnpm run` scripts or the deploy workflow)
 - `src/i18n/generated-locales/`, `src/lib/generated/`: generated and gitignored; regenerate with `pnpm run prepare` instead of editing
 - `.github/workflows/`: gh-pages deploy (runs `pnpm run check:registry` and `pnpm run validate` on Node 24 with submodules checked out, then publishes `esa.jsonc`, `wrangler.jsonc` from `.github/gh-pages/` plus `dist/` to the `gh-pages` branch)
@@ -45,6 +47,8 @@ Requires Node.js 24+. `pnpm run dev` and `pnpm run preview` listen on `PORT_IMPE
 - Run `pnpm run validate` (full suite: i18n check + catalog check + typecheck + test + build) before committing.
 - Keep command catalog generation scripts aligned with upstream command metadata format changes.
 - Footer, language chooser, promotion banner, theme select and RSS come from the `@hagicode/hagilight` / `@hagicode/hagilight-starlight` packages; do not add local copies of that chrome (the build check fails on it).
+- Workflow form `local-hub-source` (see `hagi:repo-workflow`): commit on `main` and `git push origin main` to the NAS, which relays to GitHub. Never push to the GitHub remote directly, and never force-push.
+- The `gh-pages` branch exists only on GitHub and is written by the deploy workflow; the NAS sync leaves it alone. Do not create or reset it locally.
 
 ## References
 

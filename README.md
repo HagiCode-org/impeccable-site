@@ -14,3 +14,28 @@ The site is a browsable, localized reference for the commands of the upstream [`
 - Open a detail page for any command.
 - Switch the site language. The site is published in many languages, and some pages fall back to English where a translation is not available.
 - Subscribe to the documentation RSS feed.
+
+## Development
+
+Requires Node.js 24+ and pnpm (pinned in `package.json`; run `corepack enable` once). The upstream `impeccable` content is a git submodule, so initialize it after clone:
+
+```bash
+git submodule update --init --recursive   # or clone with --recurse-submodules
+pnpm install
+pnpm run dev       # listens on port 31266; set PORT_IMPECCABLE_SITE to change it
+pnpm run validate  # i18n check, catalog check, typecheck, tests and build
+```
+
+Other useful scripts: `pnpm run build`, `pnpm run preview`, `pnpm test`, `pnpm run catalog:check`, `pnpm run content:sync:vendor` (see `package.json`).
+
+## Layout
+
+- `src/content/commands/<locale>/`: localized command pages for the ten supported locales (de-DE, en-US, es-ES, fr-FR, ja-JP, ko-KR, pt-BR, ru-RU, zh-CN, zh-Hant)
+- `src/i18n/locales/`: UI strings (en-US, zh-CN)
+- `vendor/impeccable/`: upstream `pbakaus/impeccable` submodule
+- `scripts/`: command catalog and i18n generation, build checks
+- `tests/`: vitest suites
+
+## License
+
+Apache-2.0. See [LICENSE](./LICENSE).
