@@ -198,8 +198,8 @@ importers:
         specifier: ^0.9.10
         version: 0.9.10(@emnapi/runtime@1.11.3)(prettier@3.9.9)(typescript@6.0.3)
       '@hagicode/hagi18n':
-        specifier: ^0.3.2
-        version: 0.3.2
+        specifier: ^0.3.3
+        version: 0.3.3
       '@types/js-yaml':
         specifier: ^4.0.9
         version: 4.0.9
@@ -502,8 +502,8 @@ packages:
   '@expressive-code/plugin-text-markers@0.44.2':
     resolution: {integrity: sha512-SNI7EgUSiADqbqUzzMbj1ZeC/r2pa5eg3KyFOGAd3a7EsIA4qzjXQLp+ODWQtHVDKFCdGs4J3ovSJUqvKIK96g==}
 
-  '@hagicode/hagi18n@0.3.2':
-    resolution: {integrity: sha512-dKlNLTWSrMcQsMDhPB1aW9ea68EaDxPKW0IZJsUuBvFZVYITPCMy3XLTBVcJvxGUQUNFIvEvLYIE94ky9mSWZA==}
+  '@hagicode/hagi18n@0.3.3':
+    resolution: {integrity: sha512-EodZQ89yfghu4+1SF9tFsR9h2BDOc4nEZoZTwz1BPCv3dXoX9pHqVeA1LusifIJFcXECJvMQqxLDpN98nQxUIg==}
     engines: {node: '>=24.0.0'}
     hasBin: true
 
@@ -3212,7 +3212,7 @@ snapshots:
     dependencies:
       '@expressive-code/core': 0.44.2
 
-  '@hagicode/hagi18n@0.3.2':
+  '@hagicode/hagi18n@0.3.3':
     dependencies:
       '@types/js-yaml': 4.0.9
       commander: 14.0.3
