@@ -31,7 +31,7 @@ Other useful scripts: `pnpm run build`, `pnpm run preview`, `pnpm test`, `pnpm r
 ## Layout
 
 - `src/content/commands/<locale>/`: localized command pages for the ten supported locales (de-DE, en-US, es-ES, fr-FR, ja-JP, ko-KR, pt-BR, ru-RU, zh-CN, zh-Hant)
-- `src/i18n/locales/`: UI strings for the ten supported locales
+- `src/i18n/locales/`: UI strings, currently `en-US` and `zh-CN`; other locales fall back to English, and `zh-Hant` to Simplified Chinese
 - `vendor/impeccable/`: upstream `pbakaus/impeccable` submodule
 - `scripts/`: command catalog and i18n generation, build checks
 - `tests/`: vitest suites

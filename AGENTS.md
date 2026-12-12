@@ -48,7 +48,7 @@ Requires Node.js 24+. `pnpm run dev` and `pnpm run preview` listen on `PORT_IMPE
 - Keep command catalog generation scripts aligned with upstream command metadata format changes.
 - Footer, language chooser, promotion banner, theme select and RSS come from the `@hagicode/hagilight` / `@hagicode/hagilight-starlight` packages; do not add local copies of that chrome (the build check fails on it).
 - Workflow form `local-hub-source` (see `hagi:repo-workflow`): commit on `main` and `git push origin main` to the NAS, which relays to GitHub. Never push to the GitHub remote directly, and never force-push.
-- The `gh-pages` branch exists only on GitHub and is written by the deploy workflow; the NAS sync leaves it alone. Do not create or reset it locally.
+- The `gh-pages` branch is written by the deploy workflow on GitHub. The NAS sync leaves it alone, and the NAS copy of `gh-pages` can point at a different commit than GitHub's. Do not create, push or reset it locally.
 
 ## References
 
