@@ -1,9 +1,73 @@
+@import "@hagicode/ui/theme.css";
+
+/*
+ * HagiCode UI mapping, scoped to the forest preset (hagilight's default, data-hagilight-theme="forest").
+ * Other presets keep their own tokens.
+ *
+ * The values are references, so each one resolves on <html> in the mode that is active. Light values come
+ * from theme.css :root, dark values from theme.css .dark, which the head script in src/lib/theme-class-sync.mjs
+ * sets on <html>. The dark block is more specific than the light one, so it wins while both apply.
+ */
+:root[data-hagilight-theme="forest"] {
+  /* Brand: forest's own accent tokens, carried over. */
+  --primary: var(--sl-color-accent);
+  --primary-foreground: var(--sl-color-text-invert);
+  --primary-text: var(--sl-color-accent-high);
+  --ring: var(--sl-color-accent);
+
+  /* Link and accent text read --primary-text in both modes. */
+  --sl-color-text-accent: var(--primary-text);
+
+  /* Radii: the Starlight radius tokens map to the theme radius. */
+  --sl-radius-sm: var(--radius);
+  --sl-radius-md: var(--radius);
+  --sl-radius-lg: var(--radius);
+
+  /* Code blocks: Expressive Code draws the frame at --ec-brdRad plus the border width. */
+  --ec-brdRad: calc(var(--radius) - var(--ec-brdWd, 1px));
+}
+
+:root.dark[data-hagilight-theme="forest"] {
+  --primary: var(--sl-color-accent);
+  --primary-foreground: var(--sl-color-text-invert);
+  --primary-text: var(--sl-color-accent-high);
+  --ring: var(--sl-color-accent);
+}
+
+/*
+ * Neutrals. Forest sets Starlight's grey ramp and surface tokens for each mode at specificity (0,3,0), so this
+ * block uses (0,4,0) to win whatever the stylesheet order. Each step takes the theme.css role that Starlight
+ * uses it for: text (foreground, muted-foreground), rules (border), tonal grouping (muted), panels (card) and the
+ * page (background). --sl-color-black stays forest's own: it is the ink on evergreen fills (--primary-foreground).
+ * It applies only while the data-theme attribute is set, which Starlight always sets on <html>.
+ */
+:root:root[data-hagilight-theme="forest"][data-theme] {
+  --sl-color-white: var(--foreground);
+  --sl-color-gray-1: var(--foreground);
+  --sl-color-gray-2: var(--foreground);
+  --sl-color-gray-3: var(--muted-foreground);
+  --sl-color-gray-4: var(--muted-foreground);
+  --sl-color-gray-5: var(--border);
+  --sl-color-gray-6: var(--muted);
+  --sl-color-gray-7: var(--card);
+
+  --sl-color-bg: var(--background);
+  --sl-color-bg-nav: var(--card);
+  --sl-color-bg-sidebar: var(--card);
+  --sl-color-bg-inline-code: var(--card);
+}
+
+/* Copy button in a code block: the theme radius, not Expressive Code's own. */
+:root[data-hagilight-theme="forest"] .expressive-code .copy button {
+  border-radius: var(--radius);
+}
+
 .docs-overview__hero {
   margin-block: 1.5rem 2.5rem;
   padding: 1.5rem;
   border: 1px solid var(--sl-color-gray-5);
-  border-radius: 1rem;
-  background: var(--sl-color-gray-6);
+  border-radius: var(--radius);
+  background: var(--card);
 }
 
 .docs-overview__badge {
@@ -57,7 +121,7 @@
   gap: 0.6rem;
   padding: 1rem;
   border: 1px solid var(--sl-color-gray-5);
-  border-radius: 0.8rem;
+  border-radius: var(--radius);
   background: var(--sl-color-bg);
   transition:
     border-color 150ms ease,
@@ -93,7 +157,7 @@
   margin-block: 1.5rem;
   padding: 1rem 1.25rem;
   border-inline-start: 0.25rem solid var(--sl-color-text-accent);
-  background: var(--sl-color-gray-6);
+  background: var(--card);
 }
 
 .command-context__name {

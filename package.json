@@ -34,6 +34,7 @@
     "@hagicode/hagilight": "0.34.1",
     "@hagicode/hagilight-core": "0.34.1",
     "@hagicode/hagilight-starlight": "0.34.1",
+    "@hagicode/ui": "0.19.0",
     "astro": "^7.3.8"
   },
   "devDependencies": {
