@@ -33,6 +33,7 @@ Requires Node.js 24+. `pnpm run dev` and `pnpm run preview` listen on `PORT_IMPE
 
 - `src/content/commands/<locale>/`: localized command body content for the ten supported locales; every upstream command slug must exist in each locale
 - `src/i18n/locales/`: shared UI locale source of truth
+- `src/styles/entry.css` and `src/styles/starlight.css` import `@hagicode/ui/theme.css`; `src/lib/theme-class-sync.mjs` is the inline head script (wired in `astro.config.mjs`) that sets the `dark` class on `<html>` for its dark tokens. `tests/theme-adoption.test.ts` guards this adoption
 - `vendor/impeccable/`: upstream git submodule
 - `DESIGN.md` (design tokens in its front matter) and `PRODUCT.md`: design system and product brief for the site
 - `.gitea/workflows/sync-main.yml`: NAS job that keeps GitHub's `main` following the NAS `main` (fast-forward only)
